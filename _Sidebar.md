@@ -1,6 +1,7 @@
 ### [[DevTechBlog-Platform-React|Home]]
 
 - [[Home|Home]]
+- [Features](https://github.com/dawidolko/DevTechBlog-Platform-React/wiki/Home#features)
 - [[Getting Started|Getting-Started]]
 - [[Architecture|Architecture]]
 - [[Deployment|Deployment]]
