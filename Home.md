@@ -1,42 +1,45 @@
 # DevPulse (DevTechBlog)
 
-DevPulse is a developer tech blog built as a single-page React application with TypeScript, Ant Design and styled-components. It presents engineering articles in categories such as React, TypeScript, Node.js, DevOps, System Design, AI & ML, Web Performance and Career.
+DevPulse is a developer blog with practical articles on React, TypeScript, Node.js, DevOps, system design, AI, web performance and work in a team. Each article is drawn as a pulse line made from its own text: a beat is a section, a taller beat is a longer section, a dip is a code example. The same line leads through the home page, shows the progress of reading and works as contents.
 
-Blog posts, authors and categories are typed TypeScript modules in `src/data/`, separate from the presentational components. After the Create React App build, a prerender step writes static HTML for every route so crawlers get the title, description and content in the first response.
+Articles are Markdown files in `src/data/articles/`. The build writes every page as finished HTML, so a text can be read without scripts. There is no server, no account and no tracker.
 
 **Live site:** https://devtechblog.dawidolko.pl
 
+**Version described here:** 2.0.0, see the [changelog](https://github.com/dawidolko/DevTechBlog-Platform-React/blob/main/CHANGELOG.md).
+
 ## Features
 
-- Post cards grouped by category, with excerpt, tags, author, date and read time
-- Post detail pages at `/post/:id`
-- Eight typed categories, each with its own colour and icon
-- Lazy-loaded pages with `React.lazy` and React Router v5
-- Reveal-on-scroll animations (React Awesome Reveal)
-- Contact form with client-side validation through a custom `useForm` hook
-- Privacy Policy (`/privacy`) and Editorial Guidelines (`/guidelines`) pages, and a 404 page
-- i18next with English translations
-- Responsive layout with a mobile menu, web app manifest, service worker, an accessibility panel, self-hosted DM Sans font
+- Twelve articles, eight topics with terms worth knowing, five reading paths
+- Pulse line of every article, computed in [`src/lib/pulse.ts`](https://github.com/dawidolko/DevTechBlog-Platform-React/blob/main/src/lib/pulse.ts)
+- Search over titles, headings and full text, opened with `/` or Ctrl+K, with other spellings such as `k8s` and `ts`
+- Examples marked "Checked": type-checked, run and compared with the printed output by the tests
+- Reading time, contents, copy buttons, related articles, marks for read articles, an RSS feed with full text
+- A list of articles with filters and order kept in the address
+- Light and dark theme, an accessibility panel, web app manifest and service worker
 
 ## Tech stack
 
-- React 18.2, TypeScript 4.9
-- Create React App (`react-scripts` 5)
-- Ant Design 4.24, styled-components 5.3
-- React Router DOM 5.3 (`BrowserRouter`)
-- React Awesome Reveal 3.8
-- i18next, react-i18next, i18next-browser-languagedetector
-- `playwright-core` for the prerender step
-- GitHub Actions and GitHub Pages
+From [`package.json`](https://github.com/dawidolko/DevTechBlog-Platform-React/blob/main/package.json):
+
+| Area | Packages |
+| --- | --- |
+| In the browser | React 19 (`react`, `react-dom`) |
+| Build | Vite 8, `@vitejs/plugin-react`, TypeScript 5.9 |
+| Articles, during the build only | `marked` for Markdown, `shiki` for code colours |
+| Checks | ESLint 10, `typescript-eslint`, `eslint-plugin-react-hooks`, the test runner of Node.js |
+| Styles | Plain CSS with variables, no library |
+| Hosting | GitHub Actions and GitHub Pages |
 
 ## Credits
 
-Third-party material (the DM Sans font, SIL OFL 1.1) is listed in [CREDITS.md](https://github.com/dawidolko/DevTechBlog-Platform-React/blob/main/CREDITS.md).
+Fonts, icons and packages from other people are listed with their licences in [CREDITS.md](https://github.com/dawidolko/DevTechBlog-Platform-React/blob/main/CREDITS.md).
 
 ## Pages
 
 - [[Getting Started|Getting-Started]]
 - [[Architecture]]
+- [[Writing an Article|Writing-an-Article]]
 - [[Deployment]]
 - [[FAQ]]
 - [[Support]]

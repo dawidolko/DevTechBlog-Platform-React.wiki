@@ -1,25 +1,34 @@
 # FAQ
 
-### `npm run build` fails in the prerender step.
-`scripts/prerender.mjs` opens the built site in Chrome through `playwright-core`, which does not download a browser. Install Google Chrome or set `CHROME_PATH`.
-
-### `npm run build` fails on Windows.
-The script sets `INLINE_RUNTIME_CHUNK=false GENERATE_SOURCEMAP=false` inline, which is POSIX shell syntax. Run it from Git Bash or WSL, or set the two variables separately.
-
-### The README says `HashRouter`. Which router is used?
-`src/index.tsx` uses `BrowserRouter`, so URLs are clean paths like `/post/react-server-components-2025/`. The prerender step writes an `index.html` for each route, so those paths work on GitHub Pages.
-
-### How do I add an article?
-Add an entry to `blogPosts` in `src/data/posts.ts`. The prerender step only writes HTML for paths listed in `src/routes-meta.json`, so also add the post's path (for example `/post/<id>/`), title and description there; `scripts/routes.mjs` then adds `BlogPosting` structured data for it.
-
-### Does the contact form send messages?
-Not as shipped. `src/common/utils/useForm.tsx` validates the fields and then POSTs JSON to `url`, which is an empty string with the comment "Fill in your API URL here". With no endpoint set, the request goes to the current page and the form shows an error notification. Set `url` to your own endpoint to make it work.
-
-### `npm test` finds no tests.
-The project has no test files. `react-scripts test` starts Jest in watch mode and reports that no tests were found.
+### Do I need Chrome to build the site?
+No. Since version 2.0.0 the pages are drawn by React in Node.js. A local Chrome is needed only for `npm run test:browser` and `npm run images`.
 
 ### Which Node version?
-No version is pinned in `package.json`. The README says 14 or newer, while CI builds with Node 22; use a current LTS.
+22.18 or newer, as `engines` in `package.json` says. The tests are TypeScript files that Node.js runs directly. The workflow uses Node.js 24.
+
+### How do I add an article?
+Add an entry to `src/data/posts.ts`, a Markdown file with the same id and a place in one reading path. The steps and rules are in [[Writing an Article|Writing-an-Article]].
+
+### `npm run verify` says that a share picture does not exist.
+Every page needs its own picture in `public/og/`. Run `npm run build` and then `npm run images og`.
+
+### `npm test` fails with "the article shows no output".
+A code block marked with `run` has to be followed by a block ` ```text title="Output" `.
+
+### What does the label "Checked" mean?
+The example was type-checked and run by the tests, and it printed exactly the output shown below it. Examples without the label were not run in this way.
+
+### Did the addresses of the old articles change?
+No. The nine articles of version 1 keep their addresses `/post/<id>/`, and a test guards them.
+
+### Where is the contact form?
+It was removed in version 2.0.0, because it sent nothing. A mistake can be reported with the link at the end of an article, which opens an issue in the repository.
+
+### Who signs the articles?
+DevPulse. The four authors of version 1 were invented and are gone.
+
+### Does the site use a router or a CSS library?
+No. Every page is its own HTML file and links are ordinary links. The styles are plain CSS in `src/styles/`.
 
 ### Which languages are available?
-Only English: `src/translation.ts` loads `src/locales/en/translation.json` with `lng: "en"`.
+Only English.

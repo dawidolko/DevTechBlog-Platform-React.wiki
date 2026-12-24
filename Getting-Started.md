@@ -2,9 +2,10 @@
 
 ## Prerequisites
 
-- Node.js (the README says 14 or newer; CI uses Node 22)
+- Node.js 22.18 or newer (`engines` in `package.json`); the workflow uses Node.js 24
 - npm
-- Google Chrome installed locally, or a browser path in `CHROME_PATH`, for `npm run build` (the prerender step drives Chrome through `playwright-core`)
+
+A browser is needed only for `npm run test:browser` and `npm run images`.
 
 ## Clone and install
 
@@ -17,25 +18,47 @@ npm install
 ## Run
 
 ```bash
-npm start        # react-scripts start, http://localhost:3000
+npm run dev      # Vite, http://localhost:5173
 ```
+
+Pages are drawn on every request by the same code that writes the files of the release.
 
 ## Build
 
 ```bash
-npm run build    # react-scripts build (INLINE_RUNTIME_CHUNK=false, GENERATE_SOURCEMAP=false), then scripts/prerender.mjs
+npm run build    # client build, server build, then scripts/prerender.mjs
+npm run preview  # serves build/ on http://localhost:4173
 ```
 
 Output goes to `build/`.
 
 ## Test
 
-```bash
-npm test         # react-scripts test (Jest)
-```
+| Command | What it does |
+| --- | --- |
+| `npm run typecheck` | Types, `tsc --noEmit` |
+| `npm run lint` | ESLint for `src`, `scripts` and `tests` |
+| `npm test` | Content rules, logic and the examples of the articles, with the test runner of Node.js |
+| `npm run test:export` | Reads the built pages in `build/`: titles, links, headings, structured data, sitemap |
+| `npm run verify` | Types, lint, tests, build and the check of the built pages, in this order |
+| `npm run test:browser` | Clicks through the built site and runs axe |
+| `npm run images` | Draws the share pictures, icons and screenshots again |
 
-The repository currently contains no test files.
+Run `npm run verify` before a pull request. The workflow runs the same command.
 
-## Add a post
+## Tools for the browser checks and pictures
 
-Add an entry to the `blogPosts` array in `src/data/posts.ts`. Authors live in `src/data/authors.ts`, categories in `src/data/categories.ts`, and the interfaces in `src/data/types.ts`. Add the post's path, title and description to `src/routes-meta.json` too, so the prerender step writes a static page for it.
+`test:browser` and `images` read their tools from the environment, because the site itself does not depend on them:
+
+| Name | Value |
+| --- | --- |
+| `PLAYWRIGHT` | Path to `playwright-core/index.mjs` |
+| `CHROME` | Path to a Chrome or Chromium binary |
+| `AXE` | Path to `axe.min.js`, for `test:browser` |
+| `PYTHON` | Python with Pillow, for `images` |
+
+Both work on the built site, so run `npm run build` first.
+
+## Add an article
+
+See [[Writing an Article|Writing-an-Article]].
