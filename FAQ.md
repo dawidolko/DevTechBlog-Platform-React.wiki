@@ -6,7 +6,7 @@
 ### `npm run build` fails on Windows.
 The script sets `INLINE_RUNTIME_CHUNK=false GENERATE_SOURCEMAP=false` inline, which is POSIX shell syntax. Run it from Git Bash or WSL, or set the two variables separately.
 
-### The README says `HashRouter`. Which router is used?
+### Which router is used?
 `src/index.tsx` uses `BrowserRouter`, so URLs are clean paths like `/post/react-server-components-2025/`. The prerender step writes an `index.html` for each route, so those paths work on GitHub Pages.
 
 ### How do I add an article?
@@ -19,7 +19,7 @@ Not as shipped. `src/common/utils/useForm.tsx` validates the fields and then POS
 The project has no test files. `react-scripts test` starts Jest in watch mode and reports that no tests were found.
 
 ### Which Node version?
-No version is pinned in `package.json`. The README says 14 or newer, while CI builds with Node 22; use a current LTS.
+No version is pinned in `package.json`. CI builds with Node 22.
 
 ### Which languages are available?
 Only English: `src/translation.ts` loads `src/locales/en/translation.json` with `lng: "en"`.

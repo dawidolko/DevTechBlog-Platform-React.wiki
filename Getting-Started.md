@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Node.js (the README says 14 or newer; CI uses Node 22)
+- Node.js (CI uses Node 22)
 - npm
 - Google Chrome installed locally, or a browser path in `CHROME_PATH`, for `npm run build` (the prerender step drives Chrome through `playwright-core`)
 
