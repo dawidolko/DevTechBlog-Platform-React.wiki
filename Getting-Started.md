@@ -39,3 +39,5 @@ The repository currently contains no test files.
 ## Add a post
 
 Add an entry to the `blogPosts` array in `src/data/posts.ts`. Authors live in `src/data/authors.ts`, categories in `src/data/categories.ts`, and the interfaces in `src/data/types.ts`. Add the post's path, title and description to `src/routes-meta.json` too, so the prerender step writes a static page for it.
+
+![DevPulse blog section showing post cards grouped by category](https://raw.githubusercontent.com/dawidolko/DevTechBlog-Platform-React/main/docs/screenshots/blog.webp)

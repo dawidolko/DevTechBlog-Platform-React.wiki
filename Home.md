@@ -1,5 +1,7 @@
 # DevPulse (DevTechBlog)
 
+![DevPulse (DevTechBlog): a picture of the project above a band with its logo, its name and devtechblog.dawidolko.pl](https://raw.githubusercontent.com/wiki/dawidolko/DevTechBlog-Platform-React/images/banner.jpg)
+
 DevPulse is a developer tech blog built as a single-page React application with TypeScript, Ant Design and styled-components. It presents engineering articles in categories such as React, TypeScript, Node.js, DevOps, System Design, AI & ML, Web Performance and Career.
 
 Blog posts, authors and categories are typed TypeScript modules in `src/data/`, separate from the presentational components. After the Create React App build, a prerender step writes static HTML for every route so crawlers get the title, description and content in the first response.
@@ -17,6 +19,8 @@ Blog posts, authors and categories are typed TypeScript modules in `src/data/`, 
 - Privacy Policy (`/privacy`) and Editorial Guidelines (`/guidelines`) pages, and a 404 page
 - i18next with English translations
 - Responsive layout with a mobile menu, web app manifest, service worker, an accessibility panel, self-hosted DM Sans font
+
+![DevPulse home page with hero section and navigation](https://raw.githubusercontent.com/dawidolko/DevTechBlog-Platform-React/main/docs/screenshots/home.webp)
 
 ## Tech stack
 
